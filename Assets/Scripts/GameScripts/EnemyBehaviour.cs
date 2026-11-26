@@ -5,6 +5,7 @@ public class EnemyBehaviour : NetworkBehaviour
 {
     private Transform player;
     Rigidbody rb;
+
     public float speed = 3f;
     public float damage = 25f;
     public float range = 3f;
@@ -13,26 +14,40 @@ public class EnemyBehaviour : NetworkBehaviour
     public float cost = 10f;
     public ulong targetPlayerId;
 
-
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
-    void Update()   
+
+    void Update()
     {
-        
-        if (player == null)
+        if (!IsSpawned || !IsServer)
+            return;
+
+        // Esperar a la fase de disparos
+        if (PhaseManager.instance == null ||
+            !PhaseManager.instance.faseDisparos.Value)
         {
-            NetworkObject playerObj = NetworkManager.Singleton.ConnectedClients[targetPlayerId].PlayerObject;//GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-            {
-                player = playerObj.transform;
-            }
+            rb.constraints = RigidbodyConstraints.FreezeAll;
             return;
         }
 
+        if (player == null)
+        {
+            if (NetworkManager.Singleton.ConnectedClients
+                .ContainsKey(targetPlayerId))
+            {
+                NetworkObject playerObj = NetworkManager.Singleton
+                    .ConnectedClients[targetPlayerId].PlayerObject;
 
+                if (playerObj != null)
+                {
+                    player = playerObj.transform;
+                }
+            }
+
+            return;
+        }
 
         if (Time.time < nextAttackTime)
             return;
@@ -45,7 +60,6 @@ public class EnemyBehaviour : NetworkBehaviour
         }
         else
         {
-            rb.constraints = RigidbodyConstraints.None;
             rb.constraints = RigidbodyConstraints.FreezeRotation;
 
             transform.position = Vector3.MoveTowards(
@@ -54,7 +68,6 @@ public class EnemyBehaviour : NetworkBehaviour
                 speed * Time.deltaTime
             );
         }
-
     }
 
     void Attack()
@@ -65,7 +78,7 @@ public class EnemyBehaviour : NetworkBehaviour
         {
             health.QuitarVida((int)damage);
         }
-        rb.constraints = RigidbodyConstraints.FreezePosition;
 
+        rb.constraints = RigidbodyConstraints.FreezePosition;
     }
 }

@@ -1742,6 +1742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41671276b9ed0984aaf588951c3cb7c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
+  prefabJugadorChess: {fileID: -3943073427534157285, guid: fe3c816aa96847c4dbc083fa2c3e5ecf, type: 3}
 --- !u!4 &1984997333
 Transform:
   m_ObjectHideFlags: 0

@@ -9,7 +9,8 @@ public class EnemySpawner : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (!IsOwner) return; 
+        if (!IsOwner) return;
+
         EventManager.onbuttonpressed += PedirSpawn;
     }
 
@@ -20,38 +21,55 @@ public class EnemySpawner : NetworkBehaviour
 
     public void PedirSpawn()
     {
-        Ray rayo = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Ray rayo = Camera.main.ScreenPointToRay(
+            Input.mousePosition);
 
-        if (Physics.Raycast(rayo, out RaycastHit golpe, 1000f, capaGround))
+        if (Physics.Raycast(rayo, out RaycastHit golpe,
+            1000f, capaGround))
         {
-            ulong playerid = 0;
-
-            foreach (var player in NetworkManager.Singleton.ConnectedClients)
-            {
-               playerid = player.Key;
-
-                if(playerid != NetworkManager.Singleton.LocalClientId)
-                {
-                    break;
-                }
-            }
-
-            SpawnEnServidorRpc(0, golpe.point,playerid);
+            SpawnEnServidorRpc(0, golpe.point);
         }
     }
 
     [Rpc(SendTo.Server)]
-    void SpawnEnServidorRpc(int indice, Vector3 posicion, ulong playerid)
+    void SpawnEnServidorRpc(int indice, Vector3 posicion,
+        RpcParams rpcParams = default)
     {
+        ulong id = rpcParams.Receive.SenderClientId;
+
+        if (!PhaseManager.instance.PuedeColocar(id))
+            return;
+
+        if (indice < 0 || indice >= listaPrefabsEnemigos.Count)
+            return;
+
+        ulong playerid = id;
+
+        foreach (var player in NetworkManager.Singleton.ConnectedClients)
+        {
+            if (player.Key != id)
+            {
+                playerid = player.Key;
+                break;
+            }
+        }
+
+        if (playerid == id)
+            return;
+
         NetworkObject prefabElegido = listaPrefabsEnemigos[indice];
 
-        NetworkObject enemigoInstanciado = Instantiate(prefabElegido, posicion, Quaternion.identity);
+        NetworkObject enemigoInstanciado = Instantiate(
+            prefabElegido, posicion, Quaternion.identity);
 
-        enemigoInstanciado.GetComponent<EnemyBehaviour>().targetPlayerId = playerid;
+        enemigoInstanciado.GetComponent<EnemyBehaviour>()
+            .targetPlayerId = playerid;
 
         Transform pies = enemigoInstanciado.transform.Find("Pies");
-        enemigoInstanciado.transform.position += posicion - pies.position;
 
-        enemigoInstanciado.Spawn();
+        enemigoInstanciado.transform.position +=
+            posicion - pies.position;
+
+        enemigoInstanciado.Spawn(false);
     }
 }
