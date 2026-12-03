@@ -12,7 +12,6 @@ public class SpawnManager : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            Debug.Log("1. Clic detectado en SpawnManager");
             EventManager.onbuttonpressed?.Invoke();
         }
     }

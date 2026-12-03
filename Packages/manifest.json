@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.coplaydev.unity-mcp": "file:D:/descargas/unity-mcp-beta/unity-mcp-beta/MCPForUnity",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.animation.rigging": "1.4.1",
     "com.unity.cinemachine": "3.1.7",
@@ -12,6 +13,7 @@
     "com.unity.multiplayer.tools": "2.2.12",
     "com.unity.netcode.gameobjects": "2.11.2",
     "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.services.multiplayer": "2.5.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.timeline": "1.8.12",
     "com.unity.ugui": "2.0.0",
