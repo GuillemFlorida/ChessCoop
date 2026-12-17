@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.coplaydev.unity-mcp": "file:D:/descargas/unity-mcp-beta/unity-mcp-beta/MCPForUnity",
+    "com.coplaydev.unity-mcp": "file:C:/Users/gureta/Downloads/unity-mcp-beta/unity-mcp-beta/MCPForUnity",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.animation.rigging": "1.4.1",
     "com.unity.cinemachine": "3.1.7",

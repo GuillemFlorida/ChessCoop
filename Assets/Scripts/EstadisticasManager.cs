@@ -8,7 +8,6 @@ using Unity.Services.CloudSave.Models;
 using Unity.Services.Core;
 using UnityEngine;
 
-// Base de datos (Cloud Save) y eventos (Analytics). Esta en el Lobby y no se borra al cambiar de escena.
 public class EstadisticasManager : MonoBehaviour
 {
     public static EstadisticasManager instance;
@@ -51,7 +50,6 @@ public class EstadisticasManager : MonoBehaviour
         EventManager.onPartidaTerminada -= GuardarPartida;
     }
 
-    // Se llama varias veces (Lobby y Relay) pero solo inicia una vez
     public Task Iniciar()
     {
         if (tareaIniciar == null)
@@ -64,8 +62,7 @@ public class EstadisticasManager : MonoBehaviour
     {
         InitializationOptions opciones = new InitializationOptions();
 
-        // Cada copia del proyecto (Multiplayer Play Mode) usa un perfil distinto,
-        // si no los dos jugadores de prueba serian la misma cuenta
+
         int numero = 0;
         foreach (char letra in Application.dataPath)
             numero = numero * 31 + letra;
