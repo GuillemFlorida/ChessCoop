@@ -12,11 +12,8 @@ public class RelayManager : MonoBehaviour
 {
     private async Task InitAndSignIn()
     {
-        await UnityServices.InitializeAsync();
-        if (!AuthenticationService.Instance.IsSignedIn)
-        {
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
-        }
+        // El login lo hace EstadisticasManager al abrir el juego (Cloud Save lo necesita)
+        await EstadisticasManager.instance.Iniciar();
     }
 
     public async Task<string> StartHostWithRelay(int maxConnections, string connectionType)

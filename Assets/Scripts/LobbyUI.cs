@@ -19,8 +19,35 @@ public class LobbyUI : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private Button joinPartyButton;
     [SerializeField] private TMP_Text hostCode;
+    [SerializeField] private TMP_Text textoEstado;
+    [SerializeField] private LobbyManager lobbyManager;
 
     private bool toggleButtons = false;
+    private string codigoSala = "";
+    private string mensajeDesconexion = "";
+
+    private void Update()
+    {
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
+            textoEstado.text = mensajeDesconexion;
+        else if (lobbyManager.IsSpawned && lobbyManager.TiempoRestante() >= 0)
+            textoEstado.text = "La partida empieza en " + Mathf.CeilToInt(lobbyManager.TiempoRestante());
+        else if (NetworkManager.Singleton.IsHost)
+            textoEstado.text = "Esperando rival...\nCodigo de sala: " + codigoSala;
+        else
+            textoEstado.text = "Conectado, esperando al host...";
+    }
+
+    // Si se pierde la conexion en el Lobby vuelven a salir los botones
+    private void ConexionPerdida(bool eraHost)
+    {
+        mensajeDesconexion = "Se ha perdido la conexion";
+        toggleButtons = false;
+        initButtons.SetActive(true);
+        joinButtons.SetActive(false);
+        hostButton.interactable = true;
+        clientButton.interactable = true;
+    }
 
     private void OnEnable()
     {
@@ -28,6 +55,7 @@ public class LobbyUI : MonoBehaviour
         joinPartyButton.onClick.AddListener(OnStartClientClickAsync);
         clientButton.onClick.AddListener(ToggleButtons);
         backButton.onClick.AddListener(ToggleButtons);
+        NetworkManager.Singleton.OnClientStopped += ConexionPerdida;
     }
 
     private void OnDisable()
@@ -36,16 +64,20 @@ public class LobbyUI : MonoBehaviour
         joinPartyButton.onClick.RemoveAllListeners();
         clientButton.onClick.RemoveAllListeners();
         backButton.onClick.RemoveAllListeners();
+
+        if (NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientStopped -= ConexionPerdida;
     }
 
     public async void OnStartHostClickAsync()
     {
         hostButton.interactable = false;
         initButtons.SetActive(false);
+        mensajeDesconexion = "";
         try
         {
             int maxPlayers = NetworkManager.Singleton.GetComponent<ConnectionApprovalHandler>().MaxPlayers;
-            await relayManager.StartHostWithRelay(maxPlayers, connectionType);
+            codigoSala = await relayManager.StartHostWithRelay(maxPlayers, connectionType);
         }
         catch (Exception e)
         {
@@ -59,6 +91,7 @@ public class LobbyUI : MonoBehaviour
     {
         clientButton.interactable = false;
         joinButtons.SetActive(false);
+        mensajeDesconexion = "";
         try
         {
             // TMP input text ends with a zero-width space (​), remove it

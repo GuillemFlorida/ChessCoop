@@ -43,6 +43,18 @@ public class EnemySpawner : NetworkBehaviour
         if (indice < 0 || indice >= listaPrefabsEnemigos.Count)
             return;
 
+        DatosJugador datos = GetComponent<DatosJugador>();
+
+        if (PhaseManager.instance.DentroDeLaPlaca(posicion))
+        {
+            datos.MensajeRpc("Solo puedes colocar fuera de la placa azul");
+            return;
+        }
+
+        NetworkObject prefabElegido = listaPrefabsEnemigos[indice];
+        EnemyBehaviour datosTropa = prefabElegido.GetComponent<EnemyBehaviour>();
+
+        // Las tropas van a por el rival
         ulong playerid = id;
 
         foreach (var player in NetworkManager.Singleton.ConnectedClients)
@@ -55,15 +67,24 @@ public class EnemySpawner : NetworkBehaviour
         }
 
         if (playerid == id)
+        {
+            datos.MensajeRpc("No hay rival en la partida");
             return;
+        }
 
-        NetworkObject prefabElegido = listaPrefabsEnemigos[indice];
+        if (!datos.GastarOro((int)datosTropa.cost))
+        {
+            datos.MensajeRpc("No tienes oro suficiente");
+            return;
+        }
 
         NetworkObject enemigoInstanciado = Instantiate(
             prefabElegido, posicion, Quaternion.identity);
 
-        enemigoInstanciado.GetComponent<EnemyBehaviour>()
-            .targetPlayerId = playerid;
+        EnemyBehaviour tropa = enemigoInstanciado.GetComponent<EnemyBehaviour>();
+        tropa.targetPlayerId = playerid;
+        tropa.quienLaColoca = id;
+        tropa.equipoDelQueLaColoca = datos.equipo.Value;
 
         Transform pies = enemigoInstanciado.transform.Find("Pies");
 
@@ -71,5 +92,8 @@ public class EnemySpawner : NetworkBehaviour
             posicion - pies.position;
 
         enemigoInstanciado.Spawn(false);
+
+        datos.estadisticas.tropasColocadas++;
+        datos.EventoRpc("tropaColocada", PhaseManager.instance.ronda.Value, datos.oro.Value);
     }
 }

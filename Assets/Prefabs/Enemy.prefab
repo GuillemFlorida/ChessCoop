@@ -105,7 +105,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: d795c2630921a144381d253ad542379b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190,7 +190,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   ShowTopMostFoldoutHeaderGroup: 1
-  vida: 60
+  vida: 100
+  datosVida:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
 --- !u!54 &-7485926882300025600
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -213,8 +217,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
@@ -232,9 +236,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovementEnemy
   ShowTopMostFoldoutHeaderGroup: 1
   speed: 3
-  damage: 25
+  damage: 15
   range: 3
   cooldown: 1
+  cost: 15
+  targetPlayerId: 0
+  colocadoPor:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  equipo:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  materialAliado: {fileID: 2100000, guid: 2b643beabe30b8e4fb0866fdc906e5f4, type: 2}
+  materialEnemigo: {fileID: 2100000, guid: d795c2630921a144381d253ad542379b, type: 2}
+  materialContorno: {fileID: 2100000, guid: 2680840ef872fe4409f656e0c23311b9, type: 2}
 --- !u!114 &3878932712601834392
 MonoBehaviour:
   m_ObjectHideFlags: 0

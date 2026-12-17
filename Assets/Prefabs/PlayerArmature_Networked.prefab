@@ -88,6 +88,10 @@ PrefabInstance:
       value: PlayerArmature_Networked
       objectReference: {fileID: 0}
     - target: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -95,10 +99,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4416926081852918490, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      propertyPath: GroundLayers.m_Bits
+      value: 257
+      objectReference: {fileID: 0}
     - target: {fileID: 6982812146204527121, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 40db3173a05ae3242b1c182a09b0a183, type: 2}
+      objectReference: {fileID: 9100000, guid: 3ff3b842e863233438fea92b4fcf5112, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -130,6 +138,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       insertIndex: -1
       addedObject: {fileID: 64702811387612337}
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2017390040130328439}
   m_SourcePrefab: {fileID: 100100000, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
 --- !u!1 &3069749632420480564 stripped
 GameObject:
@@ -320,11 +331,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShootNetwork
   ShowTopMostFoldoutHeaderGroup: 1
   shootPoint: {fileID: 8707029395299628456}
-  playerArmature: {fileID: 8008590494299497941}
   shootRange: 100
   shootDamage: 40
+  dispararAJugadores: 0
   lineRenderer: {fileID: -562746765267186922}
   laserDuration: 0.05
+  prefabTextoDano: {fileID: 2232835987981896576, guid: 040ea9f3f430bb44f85bfb251eb07eed, type: 3}
 --- !u!114 &-5157495578255752162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -339,6 +351,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   ShowTopMostFoldoutHeaderGroup: 1
   vida: 100
+  datosVida:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
 --- !u!120 &-562746765267186922
 LineRenderer:
   serializedVersion: 3
@@ -347,7 +363,7 @@ LineRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7237260631357456239}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -365,7 +381,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: e8b0e5e04971645408206b3d39fe3440, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -399,7 +415,16 @@ LineRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0.5412674
-        value: 0.40833282
+        value: 0.05
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0.05
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -467,8 +492,38 @@ MonoBehaviour:
   capaGround:
     serializedVersion: 2
     m_Bits: 256
---- !u!4 &8008590494299497941 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3893294197879345259, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
-  m_PrefabInstance: {fileID: 6423251192683083198}
+--- !u!114 &2017390040130328439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7237260631357456239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09233e3c4b5abd243af6d906812258cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DatosJugador
+  ShowTopMostFoldoutHeaderGroup: 1
+  oro:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  equipo:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: -1
+  colorAliado: {r: 0.25, g: 0.5, b: 1, a: 1}
+  colorEnemigo: {r: 1, g: 0.25, b: 0.25, a: 1}
+  estadisticas:
+    victoria: 0
+    rondas: 0
+    duracion: 0
+    enemigosEliminados: 0
+    tropasColocadas: 0
+    oroGanado: 0
+    oroGastado: 0
+    danoHecho: 0
+    danoRecibido: 0
